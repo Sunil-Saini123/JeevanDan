@@ -25,10 +25,7 @@ A real-time blood donation platform connecting donors with receivers in emergenc
 ### System Features
 - 🔄 **Real-time Updates** - Socket.io powered instant notifications
 - 🎯 **Smart Matching** - Distance and blood compatibility based
-- 🌊 **Cascade System** - Automatically finds alternative donors if first donor doesn't respond
 - 🔒 **Secure Authentication** - JWT-based auth with bcrypt password hashing
-- ⏱️ **Automated Jobs** - Cron jobs for donor availability and request expiry
-- 📱 **Responsive Design** - Works on all devices
 
 ---
 
@@ -42,7 +39,6 @@ A real-time blood donation platform connecting donors with receivers in emergenc
 - **Socket.io** - Real-time communication
 - **JWT** - Authentication
 - **Bcrypt** - Password hashing
-- **Node-cron** - Scheduled jobs
 
 ### Frontend
 - **React** - UI library
@@ -251,55 +247,6 @@ npm run dev
 - **Input Validation** - Express-validator
 - **Environment Variables** - Sensitive data protection
 - **OTP Verification** - Donation process verification
-
----
-
-## 🎯 Key Features Explained
-
-### Smart Matching Algorithm
-1. **Blood Compatibility Check** - Matches compatible blood groups
-2. **Distance Calculation** - Uses Haversine formula for accurate distance
-3. **Urgency-based Radius**:
-   - Critical: 15 km
-   - Urgent: 10 km  
-   - Moderate: 5 km
-4. **Match Scoring System** (100-point scale):
-   - Blood Compatibility: 40% (45% for exact match)
-   - Distance: 30%
-   - Availability: 15%
-   - Health Status: 10%
-   - Donation History: 5%
-5. **Dynamic Parallel Notifications**:
-   - **Similarity Grouping**: Groups donors within ±5 score points AND ±2 km of top match
-   - **Urgency Buffer**: 
-     - Critical: units + 3 buffer (e.g., 1 unit = notify 4 donors minimum)
-     - Urgent: units + 2 buffer (e.g., 1 unit = notify 3 donors minimum)
-     - Moderate: units + 1 buffer (e.g., 1 unit = notify 2 donors minimum)
-   - **Final Count**: Notifies whichever is larger between similar group OR urgency buffer
-   - **Example**: If top donor scores 95 at 3km:
-     - Similar group: All donors with score 90-100 at 1-5km (say 6 donors)
-     - Urgency buffer for Critical: 4 donors
-     - **Result**: Notifies all 6 similar donors (larger group)
-
-### Cascade System
-- **Time-based Expiry**: Notifications expire based on urgency
-  - Critical: 6 hours
-  - Urgent: 12 hours
-  - Moderate: 24 hours
-- **Progressive Radius Expansion**: Search radius expands by 50% when cascading
-  - Critical: 15km → 22.5km
-  - Urgent: 10km → 15km
-  - Moderate: 5km → 7.5km
-- **Auto-notification**: Finds new donors when previous ones don't respond
-- **First-Accept Wins**: First donor to accept gets priority, others auto-rejected
-- **Real-time Updates**: Socket.io notifications to all parties instantly
-
-### Concurrent Request Handling
-- **Parallel Matching**: Multiple donors notified simultaneously for faster response
-- **Race Condition Protection**: System handles multiple simultaneous accepts safely
-- **Fair Competition**: Similarity grouping ensures equally qualified donors get equal opportunity
-- **Smart Selection**: System takes max(similar donors, urgency buffer) for optimal coverage
-- **Real-time Synchronization**: All status changes broadcast instantly via WebSocket
 
 ---
 
